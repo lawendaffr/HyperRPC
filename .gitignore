@@ -1,0 +1,24 @@
+# .NET Build Outputs
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+publish/
+artifacts/
+installer/output/
+TestResults/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.DotSettings.user
+
+# OS & Logs
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
