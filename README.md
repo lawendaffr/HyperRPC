@@ -21,21 +21,32 @@ A lightweight native **macOS Universal (`x86_64` + `arm64`)** menu-bar service f
 ## Installation & Quick Setup
 
 ### 1. Install HyperRPC
-1. Open **`HyperRPC-1.0.0-macOS-Universal.dmg`** and drag **`HyperRPC.app`** into **`Applications`**.
+1. Open **`HyperRPC-1.1.0-macOS-Universal.dmg`** and drag **`HyperRPC.app`** into **`Applications`**.
 2. Launch **`HyperRPC.app`** (it runs quietly in your top-right macOS menu bar).
+   - *Note*: If macOS Gatekeeper warns that the app is from an unidentified developer, right-click **`HyperRPC.app`** in Applications -> **Open** -> **Open** (or run `xattr -cr /Applications/HyperRPC.app` in Terminal).
 
 ### 2. Grant Accessibility Permission *(macOS 10.15 Catalina and newer)*
 - On **macOS 10.12 – 10.14**, window title detection works immediately without permissions.
 - On **macOS 10.15+**, grant Accessibility access so HyperRPC can read live DaVinci Resolve / WorldPainter window titles and Bibisco's open page without needing Screen Recording:
   - Click the **HyperRPC** icon in the menu bar -> **Grant Accessibility Access...** (or **System Settings -> Privacy & Security -> Accessibility**) and enable **HyperRPC**.
 
-### 3. Set your Discord Application ID
-1. Open **[Discord Developer Portal — Applications](https://discord.com/developers/applications)** and click **New Application**.
-2. Name it **`HyperRPC`** and click **Create**.
-3. Copy the **Application ID** from *General Information*.
-4. Click the **HyperRPC** icon in your macOS menu bar -> **Settings... -> Discord Config**, paste the Application ID, and click **Save & Apply**.
+### 3. Create & Configure Your Discord Application (Required)
+HyperRPC uses your own Discord Application ID so Discord displays your creative app's name, icon, project/page/map, and elapsed timer.
 
-All settings are saved automatically to `~/Library/Application Support/HyperRPC/config.json`.
+1. Open **[Discord Developer Portal — Applications](https://discord.com/developers/applications)** and sign in.
+2. Click **New Application** (top-right).
+3. Enter **`HyperRPC`** as the name, accept the Discord Developer Terms of Service, and click **Create**.
+4. On the **General Information** page, locate **Application ID** and click **Copy**.
+5. *(Optional)* Under **Rich Presence -> Art Assets**, you don't need to upload anything — HyperRPC automatically uses the official DaVinci Resolve, Bibisco, and WorldPainter logos out of the box. If you prefer your own icons, upload images there (or paste any direct `https://` image URL) and enter the asset name/URL in HyperRPC's **Discord Config** tab.
+6. Open HyperRPC Settings:
+   - **macOS**: Click the **HyperRPC** icon in the menu bar -> **Settings... -> Discord Config**
+   - **Windows**: Right-click or double-click the **HyperRPC** icon in the taskbar tray -> **Settings... -> Discord Config**
+7. Paste your **Application ID** into **Discord Application ID** and click **Save & Apply**.
+8. Make sure **Discord Desktop** is running and **Settings -> Activity Privacy -> Display current activity as a status message** is enabled in Discord.
+
+All settings are saved automatically:
+- **macOS**: `~/Library/Application Support/HyperRPC/config.json`
+- **Windows**: `%APPDATA%\HyperRPC\config.json`
 
 ---
 
@@ -53,7 +64,7 @@ make test
 # Build Universal Binary app bundle (build/HyperRPC.app)
 make app
 
-# Build drag-to-Applications DMG (installer/output/HyperRPC-1.0.0-macOS-Universal.dmg)
+# Build drag-to-Applications DMG (installer/output/HyperRPC-1.1.0-macOS-Universal.dmg)
 make dmg
 ```
 
