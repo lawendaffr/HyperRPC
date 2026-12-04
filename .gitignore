@@ -1,24 +1,17 @@
-# .NET Build Outputs
-[Bb]in/
-[Oo]bj/
-[Oo]ut/
-publish/
-artifacts/
+# macOS Build Outputs
+build/
+dist/
 installer/output/
-TestResults/
-*.user
-*.suo
-*.userosscache
-*.sln.docstates
+*.o
+*.dSYM/
+*.dmg
 
-# Visual Studio / Rider / VS Code
-.vs/
-.idea/
+# IDE & Editor
 .vscode/
-*.DotSettings.user
+.idea/
+*.xcodeproj/xcuserdata/
 
-# OS & Logs
-Thumbs.db
-Desktop.ini
+# macOS OS & Logs
+.DS_Store
 *.log
 *.tmp
